@@ -1,4 +1,6 @@
+import re
 from email.utils import parseaddr
+
 
 
 def extract_domain(address: str) -> str:
@@ -28,3 +30,34 @@ def analyze_sender(email_data: dict) -> list[str]:
             )
 
     return findings
+
+def analyze_authentication(email_data: dict) -> list[str]:
+    findings = []
+
+    headers = email_data.get("authentication_results", [])
+
+    if not headers:
+        return ["Authentication-Results header missing"]
+
+    for header in headers:
+        results = re.findall(
+            r"\b(spf|dkim|dmarc)\s*=\s*([a-z]+)\b",
+            str(header),
+            flags=re.IGNORECASE
+        )
+
+        for mechanism, result in results:
+            mechanism = mechanism.upper()
+            result = result.lower()
+
+            if result == "fail":
+                findings.append(
+                    f"{mechanism} authentication failure reported"
+                )
+
+            elif result == "softfail":
+                findings.append(
+                    f"{mechanism} authentication softfail reported"
+                )
+
+    return list(dict.fromkeys(findings))
