@@ -84,16 +84,89 @@ flowchart TD
     style I fill:#166534,color:#fff
 ```
 
-## Installation
+## Installation & Usage
 
-Clone the repository:
+### Requirements
 
-```bash
-git clone https://github.com/Uinduwara/KillerPH.git
-cd KillerPH
-```
+- Python 3.14 (tested version)
+- Windows 11 or Kali Linux
+- Internet connection for downloading
 
 No third-party Python packages are required.
+
+### Windows — PowerShell
+
+Download and extract KillerPh directly from GitHub:
+
+```powershell
+cd $env:USERPROFILE
+
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/Uinduwara/KillerPH/archive/refs/tags/v1.0.0.zip" -OutFile "KillerPh.zip"
+
+Expand-Archive -Path "KillerPh.zip" -DestinationPath "KillerPh"
+
+cd KillerPh\KillerPH-1.0.0
+
+python -m killerph.cli
+```
+
+### Windows — Command Prompt (CMD)
+
+After downloading and extracting KillerPh using
+the PowerShell instructions above, open CMD:
+
+```cmd
+cd /d "%USERPROFILE%\KillerPh\KillerPH-1.0.0"
+python -m killerph.cli
+```
+
+### Linux — Terminal
+
+Clone the v1.0.0 release using Git:
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/Uinduwara/KillerPH.git
+
+cd KillerPH
+
+python3 -m killerph.cli
+```
+
+### Available Options
+
+```text
+[1] Analyze raw email
+[2] Analyze .eml file
+[3] About KillerPh
+[0] Exit
+```
+
+### Test with Sample Emails
+
+Select option 2 and enter one of the following paths:
+
+Phishing email:
+
+```text
+samples/phishing_sample.eml
+```
+
+Normal email:
+
+```text
+samples/normal_sample.eml
+```
+
+For raw email analysis, select option 1,
+paste the email and type END on a separate line.
+
+### Package Distribution
+
+Direct installation through pip, pipx, APT and
+WinGet is not currently available.
+
+Future releases may introduce installable packages
+and global CLI command support.
 
 ## Platform Compatibility
 
