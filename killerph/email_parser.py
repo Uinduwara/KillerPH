@@ -3,6 +3,8 @@ from email.parser import Parser, BytesParser
 
 
 def extract_email_data(message) -> dict:
+    if not message.get("From"):
+        raise ValueError("Missing From header.")
     body_part = message.get_body(
         preferencelist=("plain", "html")
     )
