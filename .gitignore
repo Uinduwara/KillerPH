@@ -9,7 +9,11 @@ __pycache__/
 # Sensitive information
 .env
 .env.*
-*.eml
+
+
+# Public synthetic test emails
+!samples/phishing_sample.eml
+!samples/normal_sample.eml
 *.msg
 private_samples/
 
